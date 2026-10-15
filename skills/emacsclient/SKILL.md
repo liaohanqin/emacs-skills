@@ -49,3 +49,4 @@ The one exception is a project's own test/build entry point (see Rules).
 - Use `--eval` when evaluating elisp.
 - Always format `--eval` elisp across multiple lines with proper indentation.
 - Run `emacsclient` commands via the Bash tool.
+- On a live server, never use `ert-run-tests-batch-and-exit` or `kill-emacs`. The exit runner normally rejects interactive use; binding `noninteractive` to bypass that check can terminate the user's editor. Use `ert-run-tests-batch` instead, and keep expensive tests or pixel measurements out of the live session.
